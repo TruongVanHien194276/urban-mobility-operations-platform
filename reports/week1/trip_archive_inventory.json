@@ -1,0 +1,48 @@
+{
+  "checked_at_utc": "2026-11-29T16:32:58.877124+00:00",
+  "source_url": "https://s3.amazonaws.com/tripdata/202602-citibike-tripdata.zip",
+  "archive_size_bytes": 237639864,
+  "csv_count": 2,
+  "headers_match": true,
+  "members": [
+    {
+      "name": "202602-citibike-tripdata_1.csv",
+      "compressed_size_bytes": 194851286,
+      "header": [
+        "ride_id",
+        "rideable_type",
+        "started_at",
+        "ended_at",
+        "start_station_name",
+        "start_station_id",
+        "end_station_name",
+        "end_station_id",
+        "start_lat",
+        "start_lng",
+        "end_lat",
+        "end_lng",
+        "member_casual"
+      ]
+    },
+    {
+      "name": "202602-citibike-tripdata_2.csv",
+      "compressed_size_bytes": 42788284,
+      "header": [
+        "ride_id",
+        "rideable_type",
+        "started_at",
+        "ended_at",
+        "start_station_name",
+        "start_station_id",
+        "end_station_name",
+        "end_station_id",
+        "start_lat",
+        "start_lng",
+        "end_lat",
+        "end_lng",
+        "member_casual"
+      ]
+    }
+  ],
+  "scope": "Headers only via HTTP Range; full-month row counts not computed"
+}

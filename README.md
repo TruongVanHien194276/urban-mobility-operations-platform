@@ -106,12 +106,13 @@ Kết quả dưới đây là bằng chứng của **mẫu 8 MiB** lấy từ ph
 
 | Nguồn | Đã kiểm tra | Kết quả và phạm vi |
 |---|---|---|
-| Citi Bike trip | `reports/week1/trip_profile.json` | 42.722 chuyến trong 1 CSV mẫu, thời gian nguồn từ 2026-01-31 23:17 đến 2026-02-14 18:59, 1.959 mã trạm bắt đầu chuyến |
+| Citi Bike trip | `reports/week1/trip_archive_inventory.json` và `trip_profile.json` | ZIP tháng 02/2026 có 2 CSV cùng 13 cột theo HTTP Range; mẫu 8 MiB chứa 42.722 chuyến trong CSV đầu, thời gian nguồn từ 2026-01-31 23:17 đến 2026-02-14 18:59, 1.959 mã trạm bắt đầu chuyến |
 | GBFS discovery | `reports/week1/gbfs_profile.json` | Version 2.3, 2.519 trạm ở cả station information/status, TTL 60 giây, 0 station ID trùng trong mỗi feed tại lần kiểm tra |
 | Open-Meteo | `reports/week1/weather_profile.json` | 24 giờ UTC ngày 2026-02-01, nhiệt độ °C, lượng mưa mm, tốc độ gió km/h |
 | Cohort | `reports/week1/selected_stations_gbfs.csv` | 50 trạm có nhiều pickup trong mẫu và còn ghép được với GBFS hiện tại |
 
 - ZIP mẫu hợp lệ: `data/tmp/week1/202602-trip-sample.zip`, 8.388.590 byte, SHA-256 `d961eadaf35a9e42856a0303bdbb475d1773e984e72f040ef801402e62a2ecb7`
+- ZIP nguồn đầy đủ dài 237.639.864 byte; chỉ danh mục ZIP và header của cả 2 CSV được đọc qua HTTP Range, chưa tải đủ để đếm toàn bộ chuyến
 - Mẫu có 51 chuyến thiếu `start_station_id` và 52 chuyến thiếu `end_station_id`; 42.671 chuyến có mã trạm bắt đầu
 - `member` 39.496, `casual` 3.226; 0 `ride_id` trùng trong 42.722 dòng mẫu
 - Các con số trên không được dùng làm KPI của cả tháng hoặc để kết luận về toàn bộ hệ thống
@@ -155,5 +156,5 @@ Schema đầy đủ đã quan sát trong hai profile JSON; các trường chính
 
 ## Trạng thái
 
-- Đã kiểm tra nguồn và profile mẫu cho tuần 1; số liệu cả tháng và lịch sử GBFS vẫn là việc của các tuần ingest tiếp theo
+- Đã kiểm tra schema của cả 2 CSV trong ZIP tháng 02/2026 và profile mẫu cho tuần 1; số liệu cả tháng và lịch sử GBFS vẫn là việc của các tuần ingest tiếp theo
 - Pipeline, dashboard, model và web là đầu ra của các tuần sau; chưa được coi là đã hoàn thành
