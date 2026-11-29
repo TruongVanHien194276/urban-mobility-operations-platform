@@ -1,0 +1,22 @@
+{
+  "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.7128&longitude=-74.006&start_date=2026-02-01&end_date=2026-02-01&hourly=temperature_2m%2Cprecipitation%2Cwind_speed_10m&timezone=UTC",
+  "requested_date": "2026-02-01",
+  "requested_timezone": "UTC",
+  "returned_timezone": "GMT",
+  "hour_count": 24,
+  "first_hour": "2026-02-01T00:00",
+  "last_hour": "2026-02-01T23:00",
+  "fields": [
+    "precipitation",
+    "temperature_2m",
+    "time",
+    "wind_speed_10m"
+  ],
+  "units": {
+    "time": "iso8601",
+    "temperature_2m": "°C",
+    "precipitation": "mm",
+    "wind_speed_10m": "km/h"
+  },
+  "note": "Weather thực tế dùng cho phân tích; train forecast cần weather forecast có sẵn tại prediction time"
+}

@@ -1,0 +1,49 @@
+{
+  "checked_at_utc": "2026-11-29T14:55:36.412114+00:00",
+  "discovery_url": "https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json",
+  "discovery_version": "2.3",
+  "feeds": {
+    "station_information": {
+      "url": "https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json",
+      "version": "2.3",
+      "ttl_seconds": 60,
+      "last_updated_epoch": 1795964114,
+      "station_count": 2519,
+      "duplicate_station_ids": 0,
+      "fields": [
+        "capacity",
+        "is_charging",
+        "lat",
+        "lon",
+        "name",
+        "region_id",
+        "rental_uris",
+        "short_name",
+        "station_id"
+      ]
+    },
+    "station_status": {
+      "url": "https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_status.json",
+      "version": "2.3",
+      "ttl_seconds": 60,
+      "last_updated_epoch": 1795964116,
+      "station_count": 2519,
+      "duplicate_station_ids": 0,
+      "fields": [
+        "is_installed",
+        "is_renting",
+        "is_returning",
+        "last_reported",
+        "num_bikes_available",
+        "num_bikes_disabled",
+        "num_docks_available",
+        "num_docks_disabled",
+        "num_ebikes_available",
+        "num_scooters_available",
+        "num_scooters_unavailable",
+        "station_id",
+        "vehicle_types_available"
+      ]
+    }
+  }
+}

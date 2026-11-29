@@ -1,0 +1,41 @@
+{
+  "source_file": "data/tmp/week1/202602-trip-sample.zip",
+  "csv_files_read": [
+    "202602-citibike-tripdata_1.csv"
+  ],
+  "columns": [
+    "ride_id",
+    "rideable_type",
+    "started_at",
+    "ended_at",
+    "start_station_name",
+    "start_station_id",
+    "end_station_name",
+    "end_station_id",
+    "start_lat",
+    "start_lng",
+    "end_lat",
+    "end_lng",
+    "member_casual"
+  ],
+  "rows_scanned": 42722,
+  "is_sample": true,
+  "null_counts": {
+    "end_station_id": 52,
+    "end_lat": 52,
+    "end_lng": 52,
+    "start_station_name": 51,
+    "start_station_id": 51,
+    "start_lat": 51,
+    "start_lng": 51
+  },
+  "member_counts": {
+    "member": 39496,
+    "casual": 3226
+  },
+  "distinct_start_stations": 1959,
+  "duplicate_ride_ids_first_100k": 0,
+  "started_at_min_source_text": "2026-01-31 23:17:07.169",
+  "started_at_max_source_text": "2026-02-14 18:59:56.680",
+  "timezone_note": "Trip timestamps chưa có timezone trong profile; giả định America/New_York sẽ được kiểm tra khi transform"
+}
