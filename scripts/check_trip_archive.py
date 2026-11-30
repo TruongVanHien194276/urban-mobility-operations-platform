@@ -44,9 +44,7 @@ def inspect_archive(month: str) -> dict:
     _, _, _, _, entry_count, directory_size, directory_offset, _ = struct.unpack_from(
         "<IHHHHIIH", tail, end_offset
     )
-    directory = read_range(
-        url, f"{directory_offset}-{directory_offset + directory_size - 1}"
-    )
+    directory = read_range(url, f"{directory_offset}-{directory_offset + directory_size - 1}")
 
     members = []
     cursor = 0

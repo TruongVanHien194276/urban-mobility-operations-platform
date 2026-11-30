@@ -6,7 +6,6 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-
 REQUIRED_COLUMNS = {
     "ride_id",
     "rideable_type",
@@ -14,7 +13,7 @@ REQUIRED_COLUMNS = {
     "ended_at",
     "start_station_id",
     "end_station_id",
-    "member_casual"
+    "member_casual",
 }
 
 OUTPUT_DIR = Path("reports/week1")
@@ -38,9 +37,9 @@ def profile_zip(zip_path: Path, max_rows: int) -> dict:
     # Không giải nén toàn bộ file ra ổ và không giữ cả bảng trong RAM
     with zipfile.ZipFile(zip_path) as archive:
         members = sorted(
-            member for member in archive.namelist()
-            if member.lower().endswith(".csv")
-            and not member.startswith("__MACOSX/")
+            member
+            for member in archive.namelist()
+            if member.lower().endswith(".csv") and not member.startswith("__MACOSX/")
         )
 
         if not members:
@@ -50,9 +49,7 @@ def profile_zip(zip_path: Path, max_rows: int) -> dict:
             csv_files.append(member)
 
             with archive.open(member) as raw_file:
-                with io.TextIOWrapper(
-                    raw_file, encoding="utf-8-sig", newline=""
-                ) as text_file:
+                with io.TextIOWrapper(raw_file, encoding="utf-8-sig", newline="") as text_file:
                     reader = csv.DictReader(text_file)
                     current_columns = reader.fieldnames or []
 
@@ -76,13 +73,10 @@ def profile_zip(zip_path: Path, max_rows: int) -> dict:
                         if station_id:
                             pickup_counts[station_id] += 1
                             station_names.setdefault(
-                                station_id,
-                                (row.get("start_station_name") or "").strip()
+                                station_id, (row.get("start_station_name") or "").strip()
                             )
 
-                        member_counts[
-                            (row.get("member_casual") or "missing").strip()
-                        ] += 1
+                        member_counts[(row.get("member_casual") or "missing").strip()] += 1
 
                         started_at = (row.get("started_at") or "").strip()
                         if started_at:
@@ -105,29 +99,17 @@ def profile_zip(zip_path: Path, max_rows: int) -> dict:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # Lưu count theo trạm để có thể kiểm tra bằng SQL
-    with (OUTPUT_DIR / "station_pickups.csv").open(
-        "w", newline="", encoding="utf-8"
-    ) as file:
+    with (OUTPUT_DIR / "station_pickups.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(["station_id", "station_name", "pickups"])
         for station_id, count in pickup_counts.most_common():
-            writer.writerow(
-                [
-                    station_id,
-                    station_names.get(station_id, ""),
-                    count
-                ]
-            )
+            writer.writerow([station_id, station_names.get(station_id, ""), count])
 
-    with (OUTPUT_DIR / "selected_stations.csv").open(
-        "w", newline="", encoding="utf-8"
-    ) as file:
+    with (OUTPUT_DIR / "selected_stations.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(["station_id", "station_name", "pickups"])
         for station_id, count in pickup_counts.most_common(50):
-            writer.writerow(
-                [station_id, station_names.get(station_id, ""), count]
-            )
+            writer.writerow([station_id, station_names.get(station_id, ""), count])
 
     return {
         "source_file": str(zip_path),
@@ -144,7 +126,7 @@ def profile_zip(zip_path: Path, max_rows: int) -> dict:
         "timezone_note": (
             "Trip timestamps chưa có timezone trong profile; "
             "giả định America/New_York sẽ được kiểm tra khi transform"
-        )
+        ),
     }
 
 
@@ -155,7 +137,7 @@ def main() -> None:
         "--max-rows",
         type=int,
         default=100_000,
-        help="0 = đọc toàn bộ tháng; mặc định đọc 100k dòng cho smoke test"
+        help="0 = đọc toàn bộ tháng; mặc định đọc 100k dòng cho smoke test",
     )
     args = parser.parse_args()
 
@@ -167,10 +149,7 @@ def main() -> None:
     result = profile_zip(args.input, args.max_rows)
 
     output = OUTPUT_DIR / "trip_profile.json"
-    output.write_text(
-        json.dumps(result, ensure_ascii=False, indent=2),
-        encoding="utf-8"
-    )
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"Rows scanned: {result['rows_scanned']:,}")
     print(f"CSV files read: {len(result['csv_files_read'])}")

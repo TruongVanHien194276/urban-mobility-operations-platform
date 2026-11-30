@@ -8,12 +8,7 @@ OUTPUT = Path("reports/week1/gbfs_profile.json")
 
 REQUIRED_FIELDS = {
     "station_information": {"station_id", "name", "lat", "lon", "capacity"},
-    "station_status": {
-        "station_id",
-        "num_bikes_available",
-        "num_docks_available",
-        "last_reported"
-    }
+    "station_status": {"station_id", "num_bikes_available", "num_docks_available", "last_reported"},
 }
 
 
@@ -33,16 +28,13 @@ def main() -> None:
     # Discovery trả URL feed đang có hiệu lực
     # Không hardcode URL station_status vì nhà cung cấp có thể đổi host
     feed_list = discovery["data"]["en"]["feeds"]
-    feed_urls = {
-        feed["name"]: feed["url"]
-        for feed in feed_list
-    }
+    feed_urls = {feed["name"]: feed["url"] for feed in feed_list}
 
     result = {
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "discovery_url": DISCOVERY_URL,
         "discovery_version": discovery.get("version"),
-        "feeds": {}
+        "feeds": {},
     }
 
     for feed_name, required in REQUIRED_FIELDS.items():
@@ -54,10 +46,7 @@ def main() -> None:
         stations = payload["data"]["stations"]
 
         # Kiểm tra toàn bộ record, không chỉ dòng đầu tiên
-        bad_rows = sum(
-            any(field not in station for field in required)
-            for station in stations
-        )
+        bad_rows = sum(any(field not in station for field in required) for station in stations)
         if bad_rows:
             raise RuntimeError(f"{feed_name} có {bad_rows} record thiếu trường bắt buộc")
 
@@ -70,12 +59,7 @@ def main() -> None:
             "last_updated_epoch": payload.get("last_updated"),
             "station_count": len(stations),
             "duplicate_station_ids": len(stations_ids) - len(set(stations_ids)),
-            "fields": sorted(
-                {
-                    key for row in stations
-                    for key in row
-                }
-            )
+            "fields": sorted({key for row in stations for key in row}),
         }
 
         print(
@@ -85,11 +69,9 @@ def main() -> None:
         )
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(
-        json.dumps(result, ensure_ascii=False, indent=2),
-        encoding="utf-8"
-    )
+    OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Saved: {OUTPUT}")
+
 
 if __name__ == "__main__":
     main()

@@ -4,7 +4,6 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-
 OUTPUT = Path("reports/week1/weather_profile.json")
 
 params = {
@@ -13,18 +12,12 @@ params = {
     "start_date": "2026-02-01",
     "end_date": "2026-02-01",
     "hourly": "temperature_2m,precipitation,wind_speed_10m",
-    "timezone": "UTC"
+    "timezone": "UTC",
 }
 
-url = (
-    "https://archive-api.open-meteo.com/v1/archive?"
-    + urllib.parse.urlencode(params)
-)
+url = "https://archive-api.open-meteo.com/v1/archive?" + urllib.parse.urlencode(params)
 
-request = urllib.request.Request(
-    url,
-    headers={"User-Agent": "urban-mobility-portfolio/0.1"}
-)
+request = urllib.request.Request(url, headers={"User-Agent": "urban-mobility-portfolio/0.1"})
 
 try:
     with urllib.request.urlopen(request, timeout=20) as response:
@@ -53,10 +46,7 @@ profile = {
 }
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-OUTPUT.write_text(
-    json.dumps(profile, ensure_ascii=False, indent=2),
-    encoding="utf-8"
-)
+OUTPUT.write_text(json.dumps(profile, ensure_ascii=False, indent=2), encoding="utf-8")
 
 print(f"Weather hours: {len(hours)}")
 print(f"Fields: {', '.join(profile['fields'])}")

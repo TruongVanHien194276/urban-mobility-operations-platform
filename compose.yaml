@@ -1,0 +1,14 @@
+services:
+  dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      MOBILITY_ALLOW_NETWORK: "false"
+    mem_limit: 1g
+    cpus: 2.0
+    command: ["python", "-m", "pytest", "-q"]

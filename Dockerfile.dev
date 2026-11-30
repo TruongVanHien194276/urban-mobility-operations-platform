@@ -1,0 +1,14 @@
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PIP_NO_CACHE_DIR=1
+
+WORKDIR /workspace
+
+COPY pyproject.toml ./
+COPY src ./src
+RUN python -m pip install ".[dev]"
+
+COPY tests ./tests
+
+CMD ["python", "-m", "pytest", "-q"]
