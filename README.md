@@ -100,6 +100,25 @@ Lệnh cuối kiểm tra discovery feed, không tải lịch sử chuyến đi v
 
 Xem kế hoạch và lệnh theo từng tuần trong [ROADMAP.md](ROADMAP.md)
 
+## Tuần 3 — Batch trip ingestion
+
+```bash
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+python -m urban_mobility.ingest.trips --month 2026-02 --dry-run
+python -m urban_mobility.ingest.trips --month 2026-02 \
+  --sample-zip data/tmp/week1/202602-trip-sample.zip --execute
+MOBILITY_ALLOW_NETWORK=true python -m urban_mobility.ingest.trips \
+  --month 2026-02 --execute
+```
+
+- Dry-run không gọi mạng; sample ghi riêng vào `data/tmp/week3/smoke`
+- Bản đầy đủ ghi vào `data/raw/trips/month=2026-02/version=<SHA-16>/`; `current.json` trỏ tới version mới nhất
+- Tải vào `.partial`, hỗ trợ resume bằng ETag/HTTP Range, kiểm tra CRC trước khi đổi thành `.zip`
+- Mỗi CSV thành một Parquet part; CSV được đọc theo batch 20.000 dòng, `ride_id` trùng được đếm bằng SQLite tạm trên đĩa
+- Manifest của bản đầy đủ đã chạy nằm ở [reports/week3/2026-02_manifest.json](reports/week3/2026-02_manifest.json): 1.219.444 dòng, 2 CSV/Parquet part, 0 `ride_id` trùng, 0 timestamp parse lỗi
+- ZIP nguồn và Parquet đã được đối chiếu SHA-256 và row count với manifest; raw data nằm ngoài Git
+
 ## Tuần 1 — Kiểm tra nguồn
 
 Kết quả dưới đây là bằng chứng của **mẫu 8 MiB** lấy từ phần đầu ZIP `202602-citibike-tripdata.zip`, không phải thống kê của cả tháng 02/2026
@@ -156,5 +175,6 @@ Schema đầy đủ đã quan sát trong hai profile JSON; các trường chính
 
 ## Trạng thái
 
-- Đã kiểm tra schema của cả 2 CSV trong ZIP tháng 02/2026 và profile mẫu cho tuần 1; số liệu cả tháng và lịch sử GBFS vẫn là việc của các tuần ingest tiếp theo
+- Tuần 1–3 đã hoàn thành: inventory nguồn, repo/CI và batch trip ingestion cả tháng 02/2026
+- GBFS lịch sử và thời tiết chưa được ingest; đây là phần việc của tuần 4
 - Pipeline, dashboard, model và web là đầu ra của các tuần sau; chưa được coi là đã hoàn thành

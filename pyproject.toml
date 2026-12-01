@@ -9,6 +9,8 @@ description = "Urban mobility data platform"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "pydantic==2.14.4",
+    "httpx==0.29.0",
+    "pyarrow==26.0.1",
 ]
 
 [project.optional-dependencies]

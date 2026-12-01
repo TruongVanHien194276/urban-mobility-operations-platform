@@ -1,0 +1,37 @@
+{
+  "run_id": "d020c629edf8452b9fc15b9b17b27fa1",
+  "month": "2026-02",
+  "is_sample": false,
+  "source_url": "https://s3.amazonaws.com/tripdata/202602-citibike-tripdata.zip",
+  "etag": "\"d04ca5636df6a58394571652471f16b3-14\"",
+  "source_sha256": "c325264841a272799bee92c89401c6f6162406cc52a5e77283640b152a76a03c",
+  "source_size_bytes": 237639864,
+  "created_at_utc": "2026-12-01T09:00:48.077226+00:00",
+  "row_count": 1219444,
+  "duplicate_ride_ids": 0,
+  "null_counts": {
+    "end_station_id": 8058,
+    "end_lat": 8007,
+    "end_lng": 8007,
+    "start_station_name": 1119,
+    "start_station_id": 1119,
+    "start_lat": 1119,
+    "start_lng": 1119,
+    "end_station_name": 6657
+  },
+  "invalid_timestamps": {},
+  "parts": [
+    {
+      "file": "part-00000.parquet",
+      "csv_member": "202602-citibike-tripdata_1.csv",
+      "rows": 1000000,
+      "sha256": "606e8df18a9c34fd926828e81cca5cd826b319b42bb1aafd57f42996e2f874b7"
+    },
+    {
+      "file": "part-00001.parquet",
+      "csv_member": "202602-citibike-tripdata_2.csv",
+      "rows": 219444,
+      "sha256": "9e877f35c2e71848c40bc0ecaab1db7cf484d59c44040aac457c2d3dd943f71a"
+    }
+  ]
+}
