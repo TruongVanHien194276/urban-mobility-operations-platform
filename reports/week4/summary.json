@@ -1,0 +1,42 @@
+{
+  "scope": "Week 4 GBFS and historical weather ingestion",
+  "gbfs": {
+    "station_inventory_rows": 2519,
+    "ttl_seconds": 60,
+    "snapshot_count": 24,
+    "poll_log_count": 25,
+    "continuous_run": {
+      "snapshot_count": 15,
+      "first_fetched_at_utc": "2026-12-03T06:53:59.419358+00:00",
+      "last_fetched_at_utc": "2026-12-03T07:08:26.769460+00:00",
+      "span_seconds": 867
+    },
+    "source_rows_per_snapshot_min": 2519,
+    "source_rows_per_snapshot_max": 2519,
+    "new_status_rows_total": 41680,
+    "duplicate_status_rows_total": 18776,
+    "feed_late_snapshots": 0,
+    "station_late_rows_total": 84,
+    "capacity_gap_rows_total": 37291,
+    "poll_status_counts": {
+      "WRITTEN": 24,
+      "SKIPPED": 1
+    },
+    "validation": "Every published snapshot has raw.json, status.jsonl and manifest.json; JSONL row counts match manifest new_rows"
+  },
+  "weather": {
+    "date": "2026-02-01",
+    "timezone": "UTC",
+    "row_count": 24,
+    "first_hour_utc": "2026-02-01T00:00:00+00:00",
+    "last_hour_utc": "2026-02-01T23:00:00+00:00",
+    "current_version": "version=e027b4173b9937bb",
+    "rerun_status": "SKIPPED"
+  },
+  "notes": [
+    "Raw GBFS keeps all stations; the 50-station cohort is applied during transform",
+    "capacity_gap is an audit signal and is not treated as an invalid row",
+    "Historical weather is for analysis; model features must respect prediction-time availability",
+    "Raw JSON, JSONL and Parquet remain outside Git"
+  ]
+}

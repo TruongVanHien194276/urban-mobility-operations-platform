@@ -119,6 +119,23 @@ MOBILITY_ALLOW_NETWORK=true python -m urban_mobility.ingest.trips \
 - Manifest của bản đầy đủ đã chạy nằm ở [reports/week3/2026-02_manifest.json](reports/week3/2026-02_manifest.json): 1.219.444 dòng, 2 CSV/Parquet part, 0 `ride_id` trùng, 0 timestamp parse lỗi
 - ZIP nguồn và Parquet đã được đối chiếu SHA-256 và row count với manifest; raw data nằm ngoài Git
 
+## Tuần 4 — GBFS và thời tiết
+
+```bash
+source .venv/bin/activate
+python -m urban_mobility.ingest.gbfs --once
+python -m urban_mobility.ingest.gbfs --minutes 15
+python -m urban_mobility.ingest.weather --date 2026-02-01
+```
+
+- GBFS discovery quyết định URL hiện hành của `station_information` và `station_status`; collector không hardcode hai feed con
+- Metadata trạm được lưu một lần mỗi ngày UTC; status poll theo TTL và publish atomically thành raw JSON, JSONL đã dedupe và manifest
+- Mỗi status row giữ `fetched_at`, feed `last_updated`, station `last_reported`, latency, freshness và cờ `station_late`
+- `capacity_gap` chỉ là tín hiệu đối soát vì bikes + docks không được giả định luôn bằng capacity
+- Open-Meteo lưu 24 giờ UTC theo ngày và dùng checksum ổn định; `generationtime_ms` không làm phát sinh version dữ liệu mới
+- Bằng chứng tại [reports/week4/summary.json](reports/week4/summary.json): 2.519 trạm, một phiên 15 snapshot liên tục theo TTL 60 giây và weather đủ 24 giờ
+- Raw GBFS giữ toàn bộ trạm; cohort 50 trạm chỉ được áp dụng ở bước transform tuần sau
+
 ## Tuần 1 — Kiểm tra nguồn
 
 Kết quả dưới đây là bằng chứng của **mẫu 8 MiB** lấy từ phần đầu ZIP `202602-citibike-tripdata.zip`, không phải thống kê của cả tháng 02/2026
@@ -175,6 +192,6 @@ Schema đầy đủ đã quan sát trong hai profile JSON; các trường chính
 
 ## Trạng thái
 
-- Tuần 1–3 đã hoàn thành: inventory nguồn, repo/CI và batch trip ingestion cả tháng 02/2026
-- GBFS lịch sử và thời tiết chưa được ingest; đây là phần việc của tuần 4
+- Tuần 1–4 đã hoàn thành: inventory nguồn, repo/CI, batch trip ingestion, GBFS snapshots và weather hourly
+- Lakehouse Bronze chưa được dựng; đây là phần việc của tuần 5
 - Pipeline, dashboard, model và web là đầu ra của các tuần sau; chưa được coi là đã hoàn thành
