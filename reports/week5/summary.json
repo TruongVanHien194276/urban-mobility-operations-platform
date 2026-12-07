@@ -1,0 +1,54 @@
+{
+  "completed_at_utc": "2026-12-07T17:43:50Z",
+  "runtime": {
+    "python": "3.13.13",
+    "java": "21.0.13.1",
+    "pyspark": "4.1.4",
+    "iceberg": "1.12.0",
+    "spark_master": "local[2]",
+    "driver_memory": "2g",
+    "shuffle_partitions": 4
+  },
+  "catalog": {
+    "name": "local",
+    "type": "hadoop",
+    "format_version": 2,
+    "warehouse": "data/lakehouse/warehouse"
+  },
+  "tables": {
+    "local.bronze.trips": {
+      "source_partition": "2026-02",
+      "manifest_rows": 1219444,
+      "bronze_rows": 1219444,
+      "source_files": 2,
+      "snapshots": 2,
+      "rerun_appended_files": 0,
+      "rerun_skipped_files": 2
+    },
+    "local.bronze.station_status": {
+      "source_partition": "2026-12-03",
+      "manifest_rows": 41680,
+      "bronze_rows": 41680,
+      "source_files": 24,
+      "snapshots": 24,
+      "rerun_appended_files": 0,
+      "rerun_skipped_files": 24
+    },
+    "local.bronze.weather_hourly": {
+      "source_partition": "2026-02-01",
+      "manifest_rows": 24,
+      "bronze_rows": 24,
+      "source_files": 1,
+      "snapshots": 1,
+      "rerun_appended_files": 0,
+      "rerun_skipped_files": 1
+    }
+  },
+  "checks": {
+    "manifest_row_counts_match": true,
+    "source_files_have_sha256_lineage": true,
+    "rerun_is_idempotent": true,
+    "exclusive_writer_lock": true,
+    "raw_and_lakehouse_data_ignored_by_git": true
+  }
+}

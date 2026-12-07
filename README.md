@@ -192,6 +192,7 @@ Schema đầy đủ đã quan sát trong hai profile JSON; các trường chính
 
 ## Trạng thái
 
-- Tuần 1–4 đã hoàn thành: inventory nguồn, repo/CI, batch trip ingestion, GBFS snapshots và weather hourly
-- Lakehouse Bronze chưa được dựng; đây là phần việc của tuần 5
+- Tuần 1–5 đã hoàn thành: inventory nguồn, repo/CI, raw ingestion và ba bảng Iceberg Bronze
+- Bronze chạy Spark `local[2]`, giới hạn driver 2 GiB và giữ lineage theo source version/file/run
+- Rerun cùng source version không append thêm dữ liệu hoặc tạo Iceberg snapshot mới
 - Pipeline, dashboard, model và web là đầu ra của các tuần sau; chưa được coi là đã hoàn thành

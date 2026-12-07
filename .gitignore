@@ -4,6 +4,7 @@
 .env.*
 !.env.example
 data/raw/
+data/lakehouse/
 data/bronze/
 data/silver/
 data/tmp/
