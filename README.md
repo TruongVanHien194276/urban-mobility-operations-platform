@@ -192,7 +192,9 @@ Schema đầy đủ đã quan sát trong hai profile JSON; các trường chính
 
 ## Trạng thái
 
-- Tuần 1–5 đã hoàn thành: inventory nguồn, repo/CI, raw ingestion và ba bảng Iceberg Bronze
+- Tuần 1–6 đã hoàn thành: inventory nguồn, repo/CI, raw ingestion, Iceberg Bronze và Silver
 - Bronze chạy Spark `local[2]`, giới hạn driver 2 GiB và giữ lineage theo source version/file/run
 - Rerun cùng source version không append thêm dữ liệu hoặc tạo Iceberg snapshot mới
+- Silver chuẩn hóa UTC/New York, giữ station SCD2, quarantine reason và reconciliation theo run
+- Rerun Silver dùng Iceberg `MERGE` và không tạo duplicate current key
 - Pipeline, dashboard, model và web là đầu ra của các tuần sau; chưa được coi là đã hoàn thành

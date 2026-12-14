@@ -34,6 +34,15 @@ def configure_java_for_spark() -> None:
     os.environ["PATH"] = f"{java_bin}{os.pathsep}{current_path}"
 
 
+def configure_python_for_spark() -> None:
+    """Bắt driver và worker dùng cùng Python virtual environment"""
+
+    # Không dùng setdefault: terminal có thể còn PYSPARK_PYTHON của .venv-1
+    # hoặc `python3` hệ thống đang là 3.14 trong khi project dùng 3.13
+    os.environ["PYSPARK_PYTHON"] = sys.executable
+    os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
+
+
 def build_spark(project_root: Path) -> SparkSession:
     """
     Tạo một SparkSession chạy local trên Mac
@@ -50,6 +59,7 @@ def build_spark(project_root: Path) -> SparkSession:
 
     # Phải đặt JAVA_HOME trước khi PySpark mở Java gateway
     configure_java_for_spark()
+    configure_python_for_spark()
 
     warehouse = (project_root / "data" / "lakehouse" / "warehouse").resolve()
 
@@ -60,9 +70,6 @@ def build_spark(project_root: Path) -> SparkSession:
     warehouse.mkdir(parents=True, exist_ok=True)
     spark_tmp.mkdir(parents=True, exist_ok=True)
     ivy_cache.mkdir(parents=True, exist_ok=True)
-
-    # Bắt Spark worker dùng đúng Python trong .venv hiện tại
-    os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
 
     # Tránh lỗi hostname hoặc blink network trên macOS
     os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")

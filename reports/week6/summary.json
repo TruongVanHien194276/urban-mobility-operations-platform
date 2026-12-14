@@ -1,0 +1,43 @@
+{
+  "completed_at_utc": "2026-12-14T07:12:00Z",
+  "month": "2026-02",
+  "runtime": {
+    "python": "3.13.13",
+    "java": "21.0.13.1",
+    "pyspark": "4.1.4",
+    "iceberg": "1.12.0",
+    "spark_master": "local[2]",
+    "driver_memory": "2g"
+  },
+  "tables": {
+    "local.silver.trips": 1210447,
+    "local.silver.station_status": 41680,
+    "local.silver.weather_hourly": 24,
+    "local.silver.stations": 2519,
+    "local.silver.quarantine": 8997,
+    "local.silver.reconciliation": 8
+  },
+  "trip_reconciliation": {
+    "raw_rows": 1219444,
+    "accepted_rows": 1210447,
+    "quarantined_rows": 8997,
+    "rerun_inserted_rows": 0,
+    "passed": true
+  },
+  "trip_quarantine_reason_counts": {
+    "MISSING_COORDINATES": 8917,
+    "MISSING_END_STATION": 8058,
+    "MISSING_START_STATION": 1119,
+    "DURATION_OVER_24H": 607
+  },
+  "checks": {
+    "raw_equals_accepted_plus_quarantine": true,
+    "duplicate_trip_source_keys": 0,
+    "duplicate_current_trip_keys": 0,
+    "duplicate_current_station_keys": 0,
+    "rerun_added_silver_rows": 0,
+    "station_metadata_is_scd2": true,
+    "future_station_metadata_not_backfilled_into_old_trips": true
+  },
+  "temporal_note": "Trip data is 2026-02 while station inventory is 2026-12-03, so trip station mappings remain UNMAPPED_TEMPORAL rather than using future metadata"
+}
